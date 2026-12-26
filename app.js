@@ -55,7 +55,7 @@
     const r = S.score(project.segments, project.labels);
     $('stats').textContent = has
       ? `${project.segments.length} segments · ${r.words} words · ${project.labels.length} labels · ${r.points} points`
-        + (r.quality === null ? '' : ` · score ${r.quality.toFixed(1)}`)
+        + (r.quality === null ? '' : ` · score ${(Math.floor(r.quality * 100) / 100).toFixed(2)}`)
       : '';
 
     const list = $('labels');
