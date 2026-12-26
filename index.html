@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<title>SpanMark: translation error labeling</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>SpanMark</h1>
+  <label class="button">Open file
+    <input id="file" type="file" accept=".tsv,.txt,.csv,.xlf,.xliff,.sdlxliff,.mqxliff,.json">
+  </label>
+  <button id="sample">Load sample</button>
+  <span class="spacer"></span>
+  <span id="stats" aria-live="polite"></span>
+  <button id="exportCsv" disabled>Export CSV</button>
+  <button id="exportJson" disabled>Save project</button>
+</header>
+<p id="message" role="alert" hidden></p>
+<main>
+  <section id="segments">
+    <p class="empty">Open a two-column TSV or CSV (source, target), an XLIFF file or a saved project.<br>
+    Then select text in a segment and press <b>1</b>–<b>6</b> to label it.<br>
+    Your files stay in this browser. Nothing is uploaded.</p>
+  </section>
+  <aside>
+    <h2>Category</h2>
+    <div id="categories"></div>
+    <h2>Severity</h2>
+    <div id="severities"></div>
+    <p class="hint">Select text, then press 1–6. <b>Q</b> <b>W</b> <b>E</b> set severity.</p>
+    <h2>Labels</h2>
+    <ul id="labels"></ul>
+  </aside>
+</main>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
